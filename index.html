@@ -1372,6 +1372,30 @@
   .map-tab.active[data-day="3"] { background: #2c5f6f; border-color: #2c5f6f; box-shadow: 2px 2px 0 #1a4250; }
   .map-tab.active[data-day="4"] { background: #8a2818; border-color: #8a2818; box-shadow: 2px 2px 0 #5a1a0f; }
 
+  .google-route-action {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    margin: -6px 0 18px;
+    font-family: 'Klee One', serif;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+  .google-route-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 24px;
+    background: var(--lake);
+    color: #fffbf0;
+    text-decoration: none;
+    box-shadow: 2px 2px 0 var(--paper-shadow);
+    transition: transform 0.2s ease;
+  }
+  .google-route-link:hover { transform: translateY(-2px); }
+
   /* 地圖小圖例 */
   .map-legend-mini {
     display: flex;
@@ -1681,7 +1705,7 @@
               </svg>
             </div>
             <div class="season-label">楓葉初染</div>
-            <div class="season-desc">9 月中旬阿寒湖、大雪山轉紅，日本最早的紅葉前線</div>
+            <div class="season-desc">9 月中旬然別湖、大雪山漸染秋色，日本最早的紅葉前線</div>
           </div>
           <div class="season-item">
             <div class="season-icon">
@@ -1795,11 +1819,11 @@
       </button>
       <button class="map-tab" data-day="1">
         <span class="tab-day">D2</span>
-        <span class="tab-label">阿寒湖・釧路</span>
+        <span class="tab-label">濕原・釧路</span>
       </button>
       <button class="map-tab" data-day="2">
         <span class="tab-day">D3</span>
-        <span class="tab-label">濕原・帶廣</span>
+        <span class="tab-label">慢車・然別湖</span>
       </button>
       <button class="map-tab" data-day="3">
         <span class="tab-day">D4</span>
@@ -1809,6 +1833,10 @@
         <span class="tab-day">D5</span>
         <span class="tab-label">採購・賦歸</span>
       </button>
+    </div>
+
+    <div class="google-route-action" id="google-route-action">
+      選擇 D1-D5，即可開啟當日 Google Maps 實際道路路線
     </div>
 
     <div class="map-wrapper">
@@ -1833,7 +1861,7 @@
     </div>
 
     <div class="notes-inline" style="margin-top: 16px;">
-      <strong>note</strong>點選上方按鈕可切換查看每日路線；地圖上的圖釘可點擊查看景點與住宿詳情。
+      <strong>note</strong>地圖不再以直線連接景點。點選圖釘可查看資訊並開啟 Google Maps；選擇單日後，可使用 Google Maps 依實際道路規劃行車路線。
     </div>
   </div>
 </section>
@@ -1873,14 +1901,14 @@
           <div class="info-block stay">
             <div class="label">今晚住宿</div>
             <div class="stay-name">
-              <a class="stay-link" href="https://maps.app.goo.gl/tWXsxm3Me5yF1DEu5" target="_blank" rel="noopener">十勝大平原酒店</a>
-              <span class="stay-stars" aria-label="3 星級">
+              <a class="stay-link" href="https://maps.app.goo.gl/UiiQ8DVrssNg24Kx9" target="_blank" rel="noopener">十勝川溫泉 笹井ホテル (Sasai Hotel)</a>
+              <span class="stay-stars" aria-label="4 星級">
                 <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
                 <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
                 <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
-                <span class="star-label">3 stars</span>
+                <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
+                <span class="star-label">4 stars</span>
               </span>
-              <small>或同級旅館</small>
             </div>
           </div>
         </div>
@@ -1917,19 +1945,19 @@
           <div class="day-text">day</div>
         </div>
         <div class="day-info">
-          <h2>濕原之神・阿寒湖遊船</h2>
+          <h2>丹頂鶴・釧路濕原・港灣夕景</h2>
           <div class="day-date">September 17 / Thursday</div>
         </div>
       </div>
       <div class="day-body">
         <div class="route">
-          <span class="route-stop">阿寒湖遊船</span>
-          <span class="route-arrow">→</span>
-          <span class="route-stop">丹頂鶴公園</span>
+          <span class="route-stop">丹頂鶴自然公園</span>
           <span class="route-arrow">→</span>
           <span class="route-stop">釧路濕原展望台</span>
           <span class="route-arrow">→</span>
-          <span class="route-stop">幣舞橋・MOO 看夕陽</span>
+          <span class="route-stop">幣舞橋</span>
+          <span class="route-arrow">→</span>
+          <span class="route-stop">釧路漁人碼頭 MOO</span>
         </div>
 
         <div class="meals-stay">
@@ -1942,42 +1970,19 @@
           <div class="info-block stay">
             <div class="label">今晚住宿</div>
             <div class="stay-name">
-              <a class="stay-link" href="https://maps.app.goo.gl/STuKYmpaHS5sphPx6" target="_blank" rel="noopener">釧路全日空皇冠假日酒店</a>
-              <span class="stay-stars" aria-label="3 星級">
+              <a class="stay-link" href="https://www.google.com/maps/search/?api=1&amp;query=ANA%20Crowne%20Plaza%20Kushiro" target="_blank" rel="noopener">釧路全日空皇冠假日酒店 ANA Crowne Plaza Kushiro by IHG</a>
+              <span class="stay-stars" aria-label="4 星級">
                 <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
                 <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
                 <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
-                <span class="star-label">3 stars</span>
+                <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
+                <span class="star-label">4 stars</span>
               </span>
-              <small>或同級旅館</small>
             </div>
           </div>
         </div>
 
         <div class="spots">
-          <div class="spot">
-            <div class="spot-icon">
-              <svg viewBox="0 0 40 40">
-                <!-- 船身 -->
-                <path d="M6 25 L34 25 L30 32 L10 32 Z" class="fill-soft"/>
-                <path d="M6 25 L34 25 L30 32 L10 32 Z"/>
-                <!-- 駕駛艙 -->
-                <rect x="14" y="17" width="12" height="8" rx="1"/>
-                <line x1="17" y1="20" x2="19" y2="20"/>
-                <line x1="22" y1="20" x2="24" y2="20"/>
-                <!-- 旗桿 -->
-                <line x1="20" y1="17" x2="20" y2="10"/>
-                <path d="M20 10 L25 12 L20 14 Z" class="fill-accent"/>
-                <!-- 水波 -->
-                <path d="M4 35 Q8 33 12 35 T20 35 T28 35 T36 35"/>
-              </svg>
-            </div>
-            <div class="spot-content">
-              <h3>阿寒湖遊船</h3>
-              <p>阿寒湖是北海道極具代表性的火山堰塞湖，湖中棲息著被列為日本特別天然紀念物的「綠球藻 Marimo」。搭乘遊船繞行湖面，可遠眺雄阿寒岳、停靠湖中的綠球藻展示中心，沿途有機會看到森林裡的野生動物，是體驗道東原始自然的最佳方式。</p>
-            </div>
-          </div>
-
           <div class="spot">
             <div class="spot-icon">
               <svg viewBox="0 0 40 40">
@@ -2075,17 +2080,17 @@
           <div class="day-text">day</div>
         </div>
         <div class="day-info">
-          <h2>勝手丼・濕原慢車號</h2>
+          <h2>勝手丼・NOROKKO 濕原小火車・然別湖</h2>
           <div class="day-date">September 18 / Friday</div>
         </div>
       </div>
       <div class="day-body">
         <div class="route">
-          <span class="route-stop">和商市場</span>
+          <span class="route-stop">釧路和商市場</span>
           <span class="route-arrow">→</span>
-          <span class="route-stop">JR 釧路濕原慢車號</span>
+          <span class="route-stop">NOROKKO 濕原小火車</span>
           <span class="route-arrow">→</span>
-          <span class="route-stop">前往帶廣</span>
+          <span class="route-stop">然別湖</span>
         </div>
 
         <div class="meals-stay">
@@ -2093,20 +2098,12 @@
             <div class="label">今日餐食</div>
             <div class="meal-item"><strong>早</strong>飯店早餐</div>
             <div class="meal-item"><strong>午</strong>自由體驗勝手丼、拉麵（發放餐費 ¥2,000）</div>
-            <div class="meal-item"><strong>晚</strong>帶廣風味套餐</div>
+            <div class="meal-item"><strong>晚</strong>飯店內晚餐</div>
           </div>
           <div class="info-block stay">
             <div class="label">今晚住宿</div>
             <div class="stay-name">
-              <a class="stay-link" href="https://maps.app.goo.gl/EPxVrh69ge74kKqw6" target="_blank" rel="noopener">帶廣日航酒店</a>
-              <span class="stay-stars" aria-label="4 星級">
-                <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
-                <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
-                <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
-                <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
-                <span class="star-label">4 stars</span>
-              </span>
-              <small>或同級旅館</small>
+              <a class="stay-link" href="https://www.google.com/maps/search/?api=1&amp;query=Shikaribetsu%20Kohan%20Onsen%20Hotel%20Fusui" target="_blank" rel="noopener">然別湖畔溫泉風水 Shikaribetu Kohan Onsen Hotel Fusui</a>
             </div>
           </div>
         </div>
@@ -2171,8 +2168,23 @@
               </svg>
             </div>
             <div class="spot-content">
-              <h3>JR 觀光列車・釧路濕原慢車號</h3>
-              <p>可從一般車輛無法進入的區域欣賞到日本最遼闊的濕原──釧路濕原的景色。從車窗還能觀賞到野生動物的身影，可感受到北海道壯麗景色的魅力。</p>
+              <h3>NOROKKO 釧路濕原小火車</h3>
+              <p>可從一般車輛無法進入的區域欣賞日本最遼闊的釧路濕原，透過大型車窗感受自然微風，也有機會看見野生動物。這列由限定塗裝柴油車頭牽引的觀光列車，將於 2026 年 10 月 10 日完成最後運行，正式走入歷史；本次旅程也因此成為格外難得的紀念體驗。</p>
+            </div>
+          </div>
+
+          <div class="spot">
+            <div class="spot-icon">
+              <svg viewBox="0 0 40 40">
+                <path d="M3 24 L11 14 L17 21 L24 10 L37 24" class="fill-soft"/>
+                <path d="M3 24 L11 14 L17 21 L24 10 L37 24"/>
+                <path d="M4 29 Q10 26 16 29 T28 29 T38 29"/>
+                <path d="M6 34 Q12 31 18 34 T30 34 T38 34"/>
+              </svg>
+            </div>
+            <div class="spot-content">
+              <h3>然別湖・天空之湖</h3>
+              <p>然別湖位於大雪山國立公園內，是北海道海拔最高的天然湖泊。湖畔群山環抱、環境幽靜，入住然別湖畔溫泉風水，可在溫泉中欣賞湖光山色，感受道東高地的清新空氣。</p>
             </div>
           </div>
         </div>
@@ -2180,6 +2192,7 @@
         <div class="notes-inline">
           <strong>列車資訊</strong>
           <ul>
+            <li><strong>紀念時刻：</strong>限定塗裝柴油車頭將於今年 10 月完成最後任務、走入歷史；本團 9/18 行程正逢官方公告的運行期間。<a href="https://www.jrhokkaido.co.jp/travel/kushironorokko/pdf/2026/20260807_news_release.pdf" target="_blank" rel="noopener">查看 JR 北海道官方說明 ↗</a></li>
             <li>列車運行：釧路站 ─ 塘路站</li>
             <li>搭乘時間：約 40～50 分鐘</li>
             <li>遇 JR 鐵道公告之列車變更時間、停駛或預約額滿將調整行程順序，敬請見諒</li>
@@ -2207,8 +2220,6 @@
           <span class="route-stop">光伸免稅店</span>
           <span class="route-arrow">→</span>
           <span class="route-stop">札幌半自由行</span>
-          <span class="route-arrow">→</span>
-          <span class="route-stop">狸小路・薄野自由活動</span>
         </div>
 
         <div class="meals-stay">
@@ -2221,15 +2232,15 @@
           <div class="info-block stay">
             <div class="label">今晚住宿</div>
             <div class="stay-name">
-              <a class="stay-link" href="https://maps.app.goo.gl/radx3fo4qjhYYePw9" target="_blank" rel="noopener">札幌 PREMIER HOTEL TSUBAKI（椿）</a>
-              <span class="stay-stars" aria-label="4 星級">
+              <a class="stay-link" href="https://www.google.com/maps/search/?api=1&amp;query=Premier%20Hotel%20Tsubaki%20Sapporo" target="_blank" rel="noopener">札幌 TSUBAKI 飯店 Premier Hotel Tsubaki Sapporo</a>
+              <span class="stay-stars" aria-label="5 星級">
                 <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
                 <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
                 <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
                 <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
-                <span class="star-label">4 stars</span>
+                <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6L7.9 14 2 9.4h7.4z"/></svg>
+                <span class="star-label">5 stars</span>
               </span>
-              <small>或同級旅館</small>
             </div>
           </div>
         </div>
@@ -2287,8 +2298,8 @@
               </svg>
             </div>
             <div class="spot-content">
-              <h3>自由夜訪狸小路 × 薄野</h3>
-              <p>自行前往夜訪狸小路或日本全國最有名拉麵街，或前往薄野區盡情閒逛、購物。薄野位於札幌市中心南 4 至 8 條、西 2 至 8 丁目一帶的繁華街統稱，由大通公園步行可至。除各種俱樂部、酒吧外，還聚集了拉麵館、居酒屋等約 5,000 多家各式餐廳，入夜後霓虹燈閃爍，可謂是燈紅酒綠，被稱讚為北國屈指可數的歡樂街。</p>
+              <h3>札幌半日自由行</h3>
+              <p>抵達札幌後安排半日自由活動，可依個人喜好前往大通公園、札幌站、狸小路或薄野一帶購物用餐。請依領隊公告的集合時間與地點準時返回。</p>
             </div>
           </div>
         </div>
@@ -2331,8 +2342,8 @@
             <div class="meal-item"><strong>晚</strong>溫暖的家</div>
           </div>
           <div class="info-block stay">
-            <div class="label">今晚住宿</div>
-            <div class="stay-name">甜蜜的家<small>~ 旅程圓滿結束 ~</small></div>
+            <div class="label">住宿安排</div>
+            <div class="stay-name">當日返台，無住宿<small>~ 旅程圓滿結束 ~</small></div>
           </div>
         </div>
 
@@ -2718,45 +2729,48 @@
     {
       day: 'D1', color: '#c1432e', date: '9/16',
       stops: [
-        { name: '新千歲機場', coords: [42.7752, 141.6925], note: '15:10 抵達北海道' },
-        { name: '🏨 十勝大平原酒店', coords: [42.93102, 143.303002], note: '今晚住宿・美人湯' }
+        { name: '新千歲機場', coords: [42.7752, 141.6925], query: 'New Chitose Airport', note: '15:10 抵達北海道' },
+        { name: '🏨 十勝川溫泉 笹井ホテル (Sasai Hotel)', coords: [42.9332104, 143.3025094], query: 'Tokachigawa Onsen Sasai Hotel', note: '第一晚住宿・4 星級・植物性美人湯' }
       ]
     },
     {
       day: 'D2', color: '#d49619', date: '9/17',
       stops: [
-        { name: '🏨 十勝大平原酒店', coords: [42.93102, 143.303002], note: '飯店出發' },
-        { name: '阿寒湖遊船', coords: [43.4345, 144.0926], note: '綠球藻棲息湖' },
-        { name: '丹頂鶴自然公園', coords: [43.0579, 144.1967], note: '濕原之神' },
-        { name: '釧路濕原展望台', coords: [43.0739, 144.3206], note: '日本最大濕原' },
-        { name: '幣舞橋・MOO', coords: [42.9810, 144.3856], note: '世界三大夕陽' },
-        { name: '🏨 釧路全日空皇冠假日', coords: [42.982516, 144.3820047], note: '今晚住宿' }
+        { name: '🏨 十勝川溫泉 笹井ホテル (Sasai Hotel)', coords: [42.9332104, 143.3025094], query: 'Tokachigawa Onsen Sasai Hotel', note: '飯店出發' },
+        { name: '丹頂鶴自然公園', coords: [43.0579, 144.1967], query: 'Kushiro City Red-crowned Crane Natural Park', note: '觀察丹頂鶴生態' },
+        { name: '釧路濕原瞭望台', coords: [43.0739, 144.3206], query: 'Kushiro Marsh Observatory', note: '眺望日本最大濕原' },
+        { name: '幣舞橋', coords: [42.9823, 144.3860], query: 'Nusamai Bridge Kushiro', note: '釧路港灣代表景觀' },
+        { name: '釧路漁人碼頭 MOO', coords: [42.9810, 144.3856], query: 'Kushiro Fishermans Wharf MOO', note: '港灣商場與夕景' },
+        { name: '🏨 釧路全日空皇冠假日酒店 ANA Crowne Plaza Kushiro by IHG', coords: [42.982516, 144.3820047], query: 'ANA Crowne Plaza Kushiro', note: '第二晚住宿・4 星級' }
       ]
     },
     {
       day: 'D3', color: '#6b7d3f',  date: '9/18',
+      routeLabel: '在 Google Maps 查看道路接駁（NOROKKO 為鐵路段）',
       stops: [
-        { name: '🏨 釧路全日空皇冠假日', coords: [42.982516, 144.3820047], note: '飯店出發' },
-        { name: '和商市場', coords: [42.9892, 144.3799], note: '勝手丼體驗' },
-        { name: '釧路濕原慢車號', coords: [43.1006, 144.4479], note: '釧路站─塘路站' },
-        { name: '🏨 帶廣日航酒店', coords: [42.9171, 143.2026], note: '今晚住宿' }
+        { name: '🏨 釧路全日空皇冠假日酒店 ANA Crowne Plaza Kushiro by IHG', coords: [42.982516, 144.3820047], query: 'ANA Crowne Plaza Kushiro', note: '飯店出發' },
+        { name: '釧路和商市場', coords: [42.9892, 144.3799], query: 'Kushiro Washo Market', note: '勝手丼體驗' },
+        { name: 'NOROKKO 濕原小火車・釧路站', coords: [42.9905, 144.3817], query: 'Kushiro Station Hokkaido', note: '搭乘觀光列車前往塘路站' },
+        { name: 'NOROKKO 濕原小火車・塘路站', coords: [43.1516, 144.4993], query: 'Toro Station Hokkaido', note: '觀光列車下車站' },
+        { name: '然別湖', coords: [43.2729, 143.1066], query: 'Lake Shikaribetsu', note: '北海道海拔最高的天然湖泊' },
+        { name: '🏨 然別湖畔溫泉風水 Shikaribetu Kohan Onsen Hotel Fusui', coords: [43.27364, 143.10559], query: 'Shikaribetsu Kohan Onsen Hotel Fusui', note: '第三晚住宿・湖畔溫泉' }
       ]
     },
     {
       day: 'D4', color: '#2c5f6f',  date: '9/19',
       stops: [
-        { name: '🏨 帶廣日航酒店', coords: [42.9171, 143.2026], note: '飯店出發' },
-        { name: '光伸免稅店', coords: [43.0660, 141.3350], note: '停留約 1 小時・不強迫購買' },
-        { name: '札幌狸小路', coords: [43.0572, 141.3523], note: '購物商店街' },
-        { name: '🏨 札幌椿酒店', coords: [43.0543, 141.3654], note: '今晚住宿' }
+        { name: '🏨 然別湖畔溫泉風水 Shikaribetu Kohan Onsen Hotel Fusui', coords: [43.27364, 143.10559], query: 'Shikaribetsu Kohan Onsen Hotel Fusui', note: '飯店出發' },
+        { name: '光伸免稅店', coords: [43.0660, 141.3350], query: 'Koshin Sapporo Duty Free Shop', note: '免稅店行程' },
+        { name: '札幌市中心・半日自由行', coords: [43.0593, 141.3508], query: 'Odori Park Sapporo', note: '札幌半日自由活動' },
+        { name: '🏨 札幌 TSUBAKI 飯店 Premier Hotel Tsubaki Sapporo', coords: [43.0543, 141.3654], query: 'Premier Hotel Tsubaki Sapporo', note: '第四晚住宿・5 星級' }
       ]
     },
     {
       day: 'D5', color: '#8a2818',  date: '9/20',
       stops: [
-        { name: '🏨 札幌椿酒店', coords: [43.0543, 141.3654], note: '飯店出發' },
-        { name: '三井 OUTLET PARK 札幌北廣島', coords: [42.9722, 141.4701], note: '北海道最大 OUTLET' },
-        { name: '新千歲機場', coords: [42.7752, 141.6925], note: '16:25 返航桃園' }
+        { name: '🏨 札幌 TSUBAKI 飯店 Premier Hotel Tsubaki Sapporo', coords: [43.0543, 141.3654], query: 'Premier Hotel Tsubaki Sapporo', note: '飯店出發' },
+        { name: '三井 OUTLET PARK 札幌北廣島', coords: [42.9722, 141.4701], query: 'Mitsui Outlet Park Sapporo Kitahiroshima', note: '購物行程' },
+        { name: '新千歲機場', coords: [42.7752, 141.6925], query: 'New Chitose Airport', note: '16:25 返航桃園・當日無住宿' }
       ]
     }
   ];
@@ -2774,22 +2788,28 @@
     maxZoom: 19
   }).addTo(map);
 
-  // 存放每天的圖層（marker + polyline）
+  // Google Maps 查詢與道路路線（不需要 API 金鑰）
+  function googlePlaceUrl(query) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  }
+
+  function googleDirectionsUrl(day) {
+    const queries = day.stops.map(stop => stop.query);
+    const params = new URLSearchParams({
+      api: '1',
+      origin: queries[0],
+      destination: queries[queries.length - 1],
+      travelmode: 'driving'
+    });
+    if (queries.length > 2) params.set('waypoints', queries.slice(1, -1).join('|'));
+    return `https://www.google.com/maps/dir/?${params.toString()}`;
+  }
+
+  // 存放每天的圖層（僅顯示圖標，不畫可能誤導的直線折線）
   const dayLayers = days.map(() => L.layerGroup());
 
   // 為每天建立圖層
   days.forEach((day, idx) => {
-    const latlngs = day.stops.map(s => s.coords);
-
-    // 路線（虛線）
-    const line = L.polyline(latlngs, {
-      color: day.color,
-      weight: 4,
-      opacity: 0.75,
-      dashArray: '8, 6'
-    });
-    dayLayers[idx].addLayer(line);
-
     // 標記
     day.stops.forEach((stop, i) => {
       const isHotel = stop.name.startsWith('🏨');
@@ -2845,6 +2865,10 @@
               ${displayName}
             </div>
             <div style="font-size:13px;color:#4d3f2c;">${stop.note}</div>
+            <a href="${googlePlaceUrl(stop.query)}" target="_blank" rel="noopener"
+               style="display:inline-block;margin-top:9px;padding:6px 10px;border-radius:16px;background:${day.color};color:#fff;text-decoration:none;font-size:12px;">
+              在 Google Maps 查看詳細資訊 ↗
+            </a>
           </div>
         `);
       dayLayers[idx].addLayer(marker);
@@ -2855,6 +2879,7 @@
   function showDay(target) {
     // 先全部移除
     dayLayers.forEach(layer => map.removeLayer(layer));
+    const routeAction = document.getElementById('google-route-action');
 
     if (target === 'all') {
       // 顯示全部
@@ -2864,6 +2889,7 @@
         days[idx].stops.forEach(s => allBounds.push(s.coords));
       });
       map.flyToBounds(allBounds, { padding: [40, 40], duration: 0.8 });
+      routeAction.innerHTML = '選擇 D1-D5，即可開啟當日 Google Maps 實際道路路線';
     } else {
       const idx = parseInt(target);
       dayLayers[idx].addTo(map);
@@ -2873,6 +2899,8 @@
       } else {
         map.flyToBounds(bounds, { padding: [60, 60], duration: 0.8, maxZoom: 11 });
       }
+      const label = days[idx].routeLabel || `在 Google Maps 開啟 ${days[idx].day} 實際道路路線`;
+      routeAction.innerHTML = `<a class="google-route-link" href="${googleDirectionsUrl(days[idx])}" target="_blank" rel="noopener">🗺 ${label} ↗</a>`;
     }
   }
 
